@@ -1,0 +1,104 @@
+# QUICK START GUIDE
+# Google Calendar → HEY Calendar Migration
+
+## IMMEDIATE STEPS (10 minutes)
+
+### 0. Install uv (if needed)
+**macOS/Linux:**
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+**Windows:**
+```powershell
+powershell -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+### 1. Get Google Calendar Credentials
+🔗 https://console.cloud.google.com/
+
+1. Create new project
+2. Enable "Google Calendar API"
+3. Create OAuth 2.0 credentials (Desktop app)
+4. Download as `credentials.json`
+5. Put `credentials.json` in same folder as script
+
+### 2. Set Up Environment and Install Dependencies
+```bash
+# Create virtual environment and install dependencies
+uv sync
+
+# Activate virtual environment
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+```
+
+### 3. Run Migration
+```bash
+python google_to_hey_migration.py
+```
+
+This creates `.ics` files in `exported_calendars/` folder
+
+### 4. Import to HEY
+1. Go to app.hey.com/calendar
+2. HEY Menu → "Import events via ICS"
+3. Upload each `.ics` file
+4. Choose target HEY calendar
+
+### 5. Subscribe to Google Calendar (ongoing sync)
+1. Google Calendar → Calendar Settings → "Integrate calendar"
+2. Copy "Secret address in iCal format"
+3. HEY → HEY Menu → "Link calendar"
+4. Paste URL
+
+---
+
+## ONGOING WORKFLOW
+
+**For new events:**
+- Create directly in HEY Calendar ✅
+- They will NOT appear in Google Calendar ⚠️
+
+**To see Google events in HEY:**
+- Keep subscription active (step 5 above)
+- Updates every few hours (not real-time)
+
+---
+
+## FILE SUMMARY
+
+📄 **google_to_hey_migration.py** - Main script to export from Google
+📄 **pyproject.toml** - Project dependencies for uv (recommended)
+📄 **requirements.txt** - Python dependencies (pip compatible)
+📄 **README.md** - Complete documentation (read this!)
+📄 **QUICK_START.txt** - This file
+
+---
+
+## WHY UV?
+
+- ⚡ 10-100x faster than pip
+- 🔒 Better dependency resolution
+- 🎯 Automatic virtual environment management
+- 📦 Learn more: https://astral.sh/uv
+
+---
+
+## IMPORTANT NOTES
+
+⚠️ HEY has NO API for writing events
+✅ You CAN view Google events in HEY (read-only subscription)
+❌ You CANNOT sync HEY events → Google Calendar automatically
+💡 Use HEY as your PRIMARY calendar going forward
+
+---
+
+## NEED HELP?
+
+📖 Full documentation: See README.md
+🌐 HEY Support: https://help.hey.com/category/798-calendar
+📧 HEY Email: support@hey.com
+
+---
+
+Ready? Start with Step 1! 🚀

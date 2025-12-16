@@ -1,0 +1,10 @@
+# Google Calendar to HEY Migration - Python Dependencies
+# Install with: pip install -r requirements.txt
+
+# Google Calendar API
+google-api-python-client==2.149.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.1
+
+# iCalendar support
+icalendar==6.0.1

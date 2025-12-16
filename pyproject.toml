@@ -1,0 +1,22 @@
+[project]
+name = "google-to-hey-migration"
+version = "1.0.0"
+description = "Export Google Calendar events to HEY Calendar via ICS files"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-api-python-client==2.149.0",
+    "google-auth-httplib2==0.2.0",
+    "google-auth-oauthlib==1.2.1",
+    "icalendar==6.0.1",
+]
+
+[project.scripts]
+migrate = "google_to_hey_migration:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+dev-dependencies = []
